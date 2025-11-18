@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Form</title>
+<style>
+  body { margin:0; font-family: Arial, sans-serif; background:#f9f9f9; padding:20px; }
+  .box { max-width:380px; margin:auto; background:white; padding:20px; border-radius:10px;
+         box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+  h2 { text-align:center; color:#b91c1c; margin-top:0; }
+  label { display:block; margin-top:12px; font-weight:bold; }
+  input, textarea {
+    width:100%; padding:12px; margin-top:6px; border-radius:8px;
+    border:1px solid #ddd; box-sizing:border-box;
+  }
+  button {
+    width:100%; padding:14px; margin-top:20px; background:#25D366;
+    color:white; font-size:1.1rem; border:none; border-radius:8px; cursor:pointer; font-weight:bold;
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>Send WhatsApp Message</h2>
+  <form id="waForm">
+    <label>Your Name</label>
+    <input id="name" placeholder="Enter name" required>
+    <label>Phone Number</label>
+    <input id="phone" placeholder="Your phone" required>
+    <label>Message</label>
+    <textarea id="msg" placeholder="Write your message" required></textarea>
+    <button type="submit">Send on WhatsApp</button>
+  </form>
+</div>
+<script>
+document.getElementById("waForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("name").value.trim();
+  var phone = document.getElementById("phone").value.trim();
+  var msg = document.getElementById("msg").value.trim();
+  if(!name || !phone || !msg){ alert("Please fill all fields."); return; }
+  var text = encodeURIComponent("Name: "+name+"\nPhone: "+phone+"\nMessage: "+msg);
+  window.open("https://wa.me/919458900035?text="+text, "_blank");
+});
+</script>
+</body>
+</html>
